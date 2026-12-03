@@ -1,9 +1,9 @@
-import { Outlet, useLoaderData } from "react-router";
+import { Outlet, useLoaderData, useLocation } from "react-router";
 import { AuthUserContext } from "../context";
 import { OptionalAuthMiddleware } from "../middleware/auth";
 import type { Route } from "../+types/root";
 import NavigationBar from "../components/Navbar";
-//import { OptionalAuthMiddleware } from "../middleware/auth.server";
+//import {{ OptionalAuthMiddleware } from "../middleware/auth.server";
 //import NavigationBar from "../components/NavigationBar";
 
 // eslint-disable-next-line react-refresh/only-export-components
@@ -18,10 +18,11 @@ export async function loader({ context }: Route.LoaderArgs) {
 
 export default function AppLayout() {
   const { user } = useLoaderData<typeof loader>();
+  const  { pathname }= useLocation();
 
   return (
     <>
-      <NavigationBar user={user} />
+      { (pathname !== "/" && pathname  !== "/login" &&  pathname  !== "/register")  && <NavigationBar user={user} />}
       <main>
         <Outlet />
       </main>

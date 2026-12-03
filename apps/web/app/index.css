@@ -1,4 +1,5 @@
 @import "tailwindcss";
+
 :root {
   /* colors */
   --background_light: hsl(54 100% 97%);
@@ -116,9 +117,12 @@
 
   /* SHADOW */
   --shadow-*: initial;
-  --shadow-default: var(--shadow-bg) /* Fonts */;
+  --shadow-default: var(--shadow-bg)
+    /* Fonts */
+  ;
 
-  --color-input: var(--input) /*Default animation*/
+  --color-input: var(--input)
+    /*Default animation*/
     --animate-fade-in-scale: fade-in-scale 0.3s ease-out;
 
   @keyframes fade-in-scale {
@@ -126,6 +130,7 @@
       opacity: 0;
       transform: scale(0.95);
     }
+
     100% {
       opacity: 1;
       transform: scale(1);
@@ -138,11 +143,13 @@
   body {
     margin: 0;
   }
+
   button {
     width: fit-content;
     padding: 0.5rem 1.8rem;
     display: block;
   }
+
   input {
     width: 100%;
     background-color: var(--input);
@@ -163,6 +170,7 @@
 
 /*Component styling selector only!*/
 @layer components {
+
   /*Submission button*/
   .submit_button {
     color: white;
@@ -180,4 +188,318 @@
   }
 
   /*Make it responsive!*/
+
+
+  .landing {
+    --black: #0d0a08;
+    --stout: #1b1612;
+    --stout-2: #26201a;
+    --cream: #f3ead6;
+    --cream-dim: #b9ae97;
+    --gold: #c9a24a;
+    --green: #6fbf8b;
+    --amber: #e0a43a;
+    --red: #d9705f;
+
+    min-height: 100vh;
+    background: var(--black);
+    color: var(--cream);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+  }
+
+  .landing *,
+  .landing *::before,
+  .landing *::after {
+    box-sizing: border-box;
+  }
+
+  .landing h1,
+  .landing h2,
+  .landing h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 600;
+    margin: 0;
+  }
+
+  .landing a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .landing :focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+  }
+
+  /* Header */
+  .nav {
+    display: flex;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: inherit;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px clamp(20px, 5vw, 64px);
+    border-bottom: 1px solid var(--stout-2);
+  }
+
+  .brand {
+    font-family: Georgia, serif;
+    font-size: 1.5rem;
+    letter-spacing: .02em;
+    color: var(--gold);
+  }
+
+  .nav nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .nav nav>a:not(.btn) {
+    color: var(--cream-dim);
+  }
+
+  .nav nav>a:not(.btn):hover {
+    color: var(--cream);
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 20px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .btn-gold {
+    background: var(--gold);
+    color: var(--black);
+  }
+
+  .btn-gold:hover:not(:disabled) {
+    background: #d8b45e;
+  }
+
+  .btn-outline {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: transparent;
+  }
+
+  .btn-outline:hover {
+    background: rgba(201, 162, 74, .12);
+  }
+
+  .btn:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+  }
+
+  /* Hero */
+  .hero {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    align-items: center;
+    gap: 40px;
+    padding: clamp(48px, 9vw, 120px) clamp(20px, 5vw, 64px);
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.4rem, 6vw, 4.4rem);
+    line-height: 1.08;
+  }
+
+  .hero p {
+    max-width: 46ch;
+    color: var(--cream-dim);
+    font-size: 1.1rem;
+    margin: 20px 0 32px;
+  }
+
+  .hero-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .pint {
+    width: min(100%, 220px);
+    justify-self: center;
+  }
+
+  /* Drinks */
+  .drinks {
+    padding: 40px clamp(20px, 5vw, 64px) 96px;
+    max-width: 1200px;
+    margin: 0 auto;
+    scroll-margin-top: 16px;
+  }
+
+  .drinks-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .drinks h2 {
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .chip {
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--stout-2);
+    background: transparent;
+    color: var(--cream-dim);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .chip:hover {
+    color: var(--cream);
+    border-color: var(--cream-dim);
+  }
+
+  .chip-active {
+    background: var(--cream);
+    color: var(--black);
+    border-color: var(--cream);
+  }
+
+  .grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 20px;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  }
+
+  .card {
+    background: var(--stout);
+    border: 1px solid var(--stout-2);
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card-img {
+    aspect-ratio: 4 / 3;
+    background: var(--stout-2);
+    display: grid;
+    place-items: center;
+  }
+
+  .card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .card-img-empty {
+    color: var(--cream-dim);
+    font-size: .9rem;
+  }
+
+  .card-body {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+  }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    gap: 12px;
+  }
+
+  .card h3 {
+    font-size: 1.1rem;
+    line-height: 1.25;
+  }
+
+  .card-meta {
+    margin: 0;
+    color: var(--cream-dim);
+    font-size: .92rem;
+  }
+
+  .card-price {
+    margin:0  12px;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--gold);
+  }
+
+  .badge {
+    flex-shrink: 0;
+    font-size: .78rem;
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1px solid currentColor;
+    white-space: nowrap;
+  }
+
+  .badge-in_stock {
+    color: var(--green);
+  }
+
+  .badge-low_stock {
+    color: var(--amber);
+  }
+
+  .badge-out_of_stock {
+    color: var(--red);
+  }
+
+  /* Footer */
+  .footer {
+    border-top: 1px solid var(--stout-2);
+    padding: 28px clamp(20px, 5vw, 64px);
+    color: var(--cream-dim);
+    font-size: .9rem;
+    text-align: center;
+  }
+
+  .footer p {
+    padding: 4px 0;
+  }
+
+  /*Ends here*/
+}
+
+@media (max-width: 720px) {
+  .hero {
+    grid-template-columns: 1fr;
+    text-align: left;
+  }
+
+  .pint {
+    order: -1;
+    width: 120px;
+    justify-self: start;
+  }
 }
