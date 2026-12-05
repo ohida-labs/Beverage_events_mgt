@@ -85,7 +85,7 @@ export default function LoginPage() {
   const response = fetcher.data;
 
   return (
-    <fetcher.Form className="card mx-auto md:max-w-2xl space-y-6" method="post">
+    <fetcher.Form className="card mx-auto my-16 md:max-w-114 space-y-6" method="post">
       <header>
         <h2 className="font-semibold text-xl">Login to your Account</h2>
         <p className="text-gray-400 text-xs">We are happy to see you again</p>
