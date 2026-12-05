@@ -11,64 +11,142 @@ export async function loader() {
       {
         error: result.error?.message || "Failed to load your drinks.",
       },
-      { status: response.status },
+      { status: response.status }
     );
   }
 
   return {
-    beverages: result.data as { drink_id: string,
-       name: string,
-        image_url?: string, 
-        price_minor_units: number,
-         is_available: boolean }[] ?? []
+    beverages:
+      (result.data as {
+        drink_id: string;
+        name: string;
+        image_url?: string;
+        price_minor_units: number;
+        is_available: boolean;
+      }[]) ?? [],
   };
 }
 
 const DRINKS = [
-  { id: 1, name: "Guinness Foreign Extra Stout", category: "Stout", size: "600ml", price: 1500, stock: "in_stock", image: "" },
-  { id: 2, name: "Guinness Smooth", category: "Stout", size: "450ml", price: 1300, stock: "in_stock", image: "" },
-  { id: 3, name: "Harp Lager", category: "Lager", size: "600ml", price: 1200, stock: "low_stock", image: "" },
-  { id: 4, name: "Satzenbrau", category: "Lager", size: "600ml", price: 1200, stock: "in_stock", image: "" },
-  { id: 5, name: "Malta Guinness", category: "Malt", size: "330ml", price: 700, stock: "in_stock", image: "" },
-  { id: 6, name: "Smirnoff Ice", category: "Ready to drink", size: "275ml", price: 900, stock: "out_of_stock", image: "" },
+  {
+    id: 1,
+    name: "Guinness Foreign Extra Stout",
+    category: "Stout",
+    size: "600ml",
+    price: 1500,
+    stock: "in_stock",
+    image: "",
+  },
+  {
+    id: 2,
+    name: "Guinness Smooth",
+    category: "Stout",
+    size: "450ml",
+    price: 1300,
+    stock: "in_stock",
+    image: "",
+  },
+  {
+    id: 3,
+    name: "Harp Lager",
+    category: "Lager",
+    size: "600ml",
+    price: 1200,
+    stock: "low_stock",
+    image: "",
+  },
+  {
+    id: 4,
+    name: "Satzenbrau",
+    category: "Lager",
+    size: "600ml",
+    price: 1200,
+    stock: "in_stock",
+    image: "",
+  },
+  {
+    id: 5,
+    name: "Malta Guinness",
+    category: "Malt",
+    size: "330ml",
+    price: 700,
+    stock: "in_stock",
+    image: "",
+  },
+  {
+    id: 6,
+    name: "Smirnoff Ice",
+    category: "Ready to drink",
+    size: "275ml",
+    price: 900,
+    stock: "out_of_stock",
+    image: "",
+  },
 ];
 
 //const STOCK_LABEL = {
- // in_stock: "In stock",
- // out_of_stock: "Out of stock",
+// in_stock: "In stock",
+// out_of_stock: "Out of stock",
 //};
 
 const naira = (n: number) => "₦" + n.toLocaleString("en-NG");
 
 function Pint() {
   return (
-    <svg className="pint" viewBox="0 0 160 260" role="img" aria-label="A pint of stout with a creamy head">
-      <path d="M22 20h116l-14 214a14 14 0 0 1-14 13H50a14 14 0 0 1-14-13L22 20z" fill="#1b1612" stroke="#c9a24a" strokeWidth="2" />
+    <svg
+      className="pint"
+      viewBox="0 0 160 260"
+      role="img"
+      aria-label="A pint of stout with a creamy head"
+    >
+      <path
+        d="M22 20h116l-14 214a14 14 0 0 1-14 13H50a14 14 0 0 1-14-13L22 20z"
+        fill="#1b1612"
+        stroke="#c9a24a"
+        strokeWidth="2"
+      />
       <path d="M22 20h116l-2 30H24l-2-30z" fill="#f3ead6" />
       <path d="M24 50h112l-1 14H25l-1-14z" fill="#e4d6b4" />
-      <path d="M40 90l4 120" stroke="#c9a24a" strokeOpacity=".18" strokeWidth="6" strokeLinecap="round" />
+      <path
+        d="M40 90l4 120"
+        stroke="#c9a24a"
+        strokeOpacity=".18"
+        strokeWidth="6"
+        strokeLinecap="round"
+      />
     </svg>
   );
 }
 
 function DrinkCard({ drink }) {
   return (
-    <li className="card">
-      <div className="card-img">
+    <li className="bg-stout border border-stout-2 rounded-[10px] overflow-hidden flex flex-col ">
+      <div className="bg-stout-2 place-items-center grid --fix--aspect-[4 / 3]">
         {drink.image_url ? (
-          <img src={drink.image_url} alt={drink.name} loading="lazy" />
+          <img className='h-full w-full object-contain' src={drink.image_url} alt={drink.name} loading="lazy" />
         ) : (
-          <span className="card-img-empty">No image</span>
+          <img src="/favicon.ico" alt={drink.name} loading="lazy" />
         )}
       </div>
 
-      <div className="card-body">
-        <div className="card-top">
-          <h3>{drink.name}</h3>
+      <div className="p-4 flex flex-col gap-1.5 flex-1">
+        <div className="flex gap-3 items-start justify-between">
+          <h3
+            className="text-[1.1rem] line-clamp-1"
+          >
+            {drink.name}
+          </h3>
           {/*<span className={`badge badge-${drink.stock}`}>{STOCK_LABEL[drink.stock]}</span>*/}
         </div>
-        {/*<p className="card-meta">{drink.category}, {drink.size}</p>*/}
-        <p className="card-price">{naira(drink.price_minor_units / 100)}</p>
+        {/*<p className="text-cream-dim text-[0.92rem]">
+          {drink.category}, {drink.size}
+        </p>*/}
+        <p
+          className="m-[0,12px] text-[1.25rem] font-600 text-gold
+        "
+        >
+          {naira(drink.price_minor_units / 100)}
+        </p>
       </div>
     </li>
   );
@@ -78,30 +156,85 @@ export default function LandingPage({ loaderData }: Route.ComponentProps) {
   const categories = ["All", ...new Set(DRINKS.map((d) => d.category))];
   const [active, setActive] = useState("All");
   const drinks = loaderData.beverages;
-  //const visible = active === "All" ? DRINKS : DRINKS.filter((d) => d.category === active);
-  
+
+  {
+    /* h1, h2, h3: 600; */
+  }
+  {
+    /* 
+  .landing a {
+    color: inherit;
+    text-decoration: none;
+  } */
+  }
+
   return (
-    <div className="landing">
-      <header className="nav">
+    <div className="bg-bg_black text-cream line-clamp-1.5">
+      <header
+        className="flex sticky
+      top-0 z-20 bg-inherit items-center justify-between
+      py-5 px-[5vw] gap-6
+      --px-[clamp(20px, 5vw, 64px)] 
+      --border-[1px, solid, var(--stout-2)]
+      "
+      >
         <Link to="/" className="flex items-center gap-x-2.5">
           <img src="/favicon.ico" width={32} height={32} alt="Logo" />
           <h1>Guinness</h1>
         </Link>
-        <nav>
-          <a href="#drinks">Drinks</a>
-          <a className="btn btn-outline" href="/login">Sign in</a>
+
+        <nav
+          className="flex items-center gap-6
+  "
+        >
+          <button className="btn md:hidden btn-outline">Menu</button>
+          <div className="peer md:flex gap-x-6 hidden">
+            <a href="/signup" className="btn btn-gold">
+              Register
+            </a>
+            <a className="btn btn-outline" href="/login">
+              Sign in
+            </a>
+          </div>
         </nav>
+
+{/*Mobile dropdown */}
+        <div className="hidden --md:hidden --flex absolute left-0 height-[20vh] pl-12 -bottom-28 bg-inherit py-6 drop-shadow-lg  z-10 w-full  flex-col gap-y-4">
+          <a
+            href="/signup"
+            className="border-b-2 w-fit border-b-primary pb-1 cursor-pointer"
+          >
+            Register Now
+          </a>
+          <a
+            href="/login"
+            className="border-b-2 w-fit border-b-primary pb-1 cursor-pointer"
+          >
+            Sign in
+          </a>
+        </div>
       </header>
 
-      <main>
+      <main className="relative mt-0">
         {/* Section 1: Hero */}
         <section className="hero">
           <div className="hero-text">
-            <h1>Book your drinks.<br />We'll have them ready.</h1>
-            <p>Choose what you want and how many. No payment online, just pick and book.</p>
+            <h1>
+              Book your drinks.
+              <br />
+              We'll have them ready.
+            </h1>
+            <p>
+              Choose what you want and how many. No payment online, just pick
+              and book.
+            </p>
             <div className="hero-cta">
-              <a className="btn btn-gold" href="#drinks">See available drinks</a>
-              <a className="btn btn-outline" href="/login">Book Now</a>
+              <a className="btn btn-gold" href="#drinks">
+                See available drinks
+              </a>
+              <a className="btn btn-outline" href="/login">
+                Book Now
+              </a>
             </div>
           </div>
           <Pint />
@@ -109,7 +242,7 @@ export default function LandingPage({ loaderData }: Route.ComponentProps) {
 
         {/* Section 2: Available drinks */}
         <section className="relative drinks" id="drinks">
-          <div className="drinks-head  sticky top-20 bg-[#0d0a08] py-4">
+          <div className="drinks-head">
             <h2>Available drinks</h2>
             <div className="chips" role="group" aria-label="Filter by category">
               {categories.map((c) => (
