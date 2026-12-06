@@ -94,11 +94,11 @@ export const PasswordResetController = asyncHandler(
       throw new ValidationError({}, "Invalid password reset source.");
     }
 
-    if (!credentials.new_password) {
+    if (!credentials?.new_password) {
       throw new ValidationError({}, "New password is required.");
     }
 
-    if (credentials.new_password.length < 8) {
+    if (credentials?.new_password.length < 8) {
       throw new ValidationError({}, "Password must be at least 8 characters.");
     }
 
@@ -136,11 +136,11 @@ export const PasswordResetController = asyncHandler(
 
 export const ForgotPasswordController = asyncHandler(
   async (req: Request, res: Response) => {
-    //new_password && old_password
-    const credientials = req.body as {
+    const credientials = req.query as {
       email: string;
     };
 
+    console.log(req.query)
     //Validate field;
     if (!credientials.email) {
       throw new Error("Invalid email! Check again");
@@ -148,7 +148,8 @@ export const ForgotPasswordController = asyncHandler(
 
     const response = await ForgotPasswordService(credientials);
 
-    res.json({ status: true, data: response });
+    console.log(response)
+    res.json({ status: true, data: response.message });
   },
 );
 

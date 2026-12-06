@@ -53,7 +53,7 @@ export default function ForgotPasswordPage() {
  return <fetcher.Form className="card my-16 mx-auto md:max-w-114 space-y-6" method="post">
       <header>
         <h2 className="font-semibold text-xl">Forgot Your Password</h2>
-        <p className="text-gray-400 text-xs">Ohh - That's annoying but we got you.</p>
+        <p className="text-gray-400 text-xs">Ohh   That's annoying but we got you.</p>
         <p className="mt-3.5 text-xs text-danger">{response?.error}</p>
       </header>
       <div className="space-y-2">

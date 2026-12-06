@@ -7,6 +7,7 @@ import bc from "bcrypt";
 import jwt from "jsonwebtoken";
 import { getResetToken, upsertToken } from "./repository/resetToken.js";
 import AuthError from "../utils/exceptions/AuthError.js";
+import { SendPassWordResetCode } from "@/utils/brevo/sendPasswordResetCode.js";
 //LOGIN WITH PASSWORD
 interface IAuth {
   email: string;
@@ -144,6 +145,7 @@ export const PasswordResetService = async (arg: IResetPassword) => {
     //Validate if forget password token;
     const resetToken = await getResetToken(arg.email);
 
+    console.log(resetToken)
     if (resetToken.isUsed) {
       throw new AuthError("Token has already been used!");
     }
@@ -160,7 +162,7 @@ export const PasswordResetService = async (arg: IResetPassword) => {
     //Change it to used
     await upsertToken({
       email: arg.email,
-      isUsed: true,
+      is_used: true,
       expires_at: null,
       token: null,
     });
@@ -183,23 +185,25 @@ export const ForgotPasswordService = async (arg: IForgotPassword) => {
   //Send mails to users!
   const user = await GetUser(arg.email, "email");
 
+  //This is probably a bad idea!
   if (!user) {
-    throw new AuthError(`${arg.email[0].toUpperCase()} is not found`);
+    throw new AuthError(`${arg.email} is not found`);
   }
 
-  const generateToken = "sometoken";
+  const generateToken = () => { return Math.trunc(Math.random() * 1000000).toString() };
   const timeout = new Date(Date.now() + 15 * 60 * 1000);
 
-  const data = await upsertToken({
+  
+  //Email user
+ const sendEmail = await SendPassWordResetCode({ email: arg.email, code: generateToken() })
+  
+  //Then Update
+ await upsertToken({
     email: arg.email,
-    isUsed: false,
+    is_used: false,
     expires_at: timeout,
-    token: generateToken,
+    token: generateToken(),
   });
 
-  //Email user
-  //const sendEmail =
-  return { data: "Password reset link has been sent to your registered email" };
+  return { message: sendEmail.message   };
 };
-
-//check is auth;

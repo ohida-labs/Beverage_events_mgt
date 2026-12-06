@@ -121,7 +121,7 @@ function Pint() {
 function DrinkCard({ drink }) {
   return (
     <li className="bg-stout border border-stout-2 rounded-[10px] overflow-hidden flex flex-col ">
-      <div className="bg-stout-2 place-items-center grid --fix--aspect-[4 / 3]">
+      <div className="bg-stout-2 place-items-center grid aspect-retro">
         {drink.image_url ? (
           <img className='h-full w-full object-contain' src={drink.image_url} alt={drink.name} loading="lazy" />
         ) : (
@@ -142,7 +142,7 @@ function DrinkCard({ drink }) {
           {drink.category}, {drink.size}
         </p>*/}
         <p
-          className="m-[0,12px] text-[1.25rem] font-600 text-gold
+          className="m-[0_12px] text-[1.25rem] font-600 text-gold
         "
         >
           {naira(drink.price_minor_units / 100)}

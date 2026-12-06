@@ -16,11 +16,11 @@ AuthRouter.route("/signup").post(SignupController);
 AuthRouter.route("/login").post(LoginController);
 
 AuthRouter.route("/password_reset").post(
-  AuthorizationClientRequest,
+  //AuthorizationClientRequest,
   PasswordResetController,
 );
 
-AuthRouter.route("/forgot_password").post(ForgotPasswordController);
+AuthRouter.route("/forgot_password").get(ForgotPasswordController);
 
 AuthRouter.route("/authorized").get(UserIsAuthorizedCheck);
 export default AuthRouter;

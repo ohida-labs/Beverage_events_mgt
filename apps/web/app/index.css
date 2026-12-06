@@ -134,6 +134,9 @@
   /* Input */
   --color-input: var(--input);
 
+  /*Aspect Ratio*/
+  --aspect-retro: 4 / 3;  
+  
   /* Text header */
   --color-h: var(--text-h);
   /* Lignt Text on dark bg */
