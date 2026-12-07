@@ -11,5 +11,6 @@
       "username": "postgres",
       "name": "beverage event db"
     }
-  ]
+  ],
+  "js/ts.tsdk.path": "node_modules\\typescript\\lib"
 }
