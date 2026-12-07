@@ -155,10 +155,18 @@ export const GetAllUsers = async (id: string, filter: IFilterUser) => {
     throw new AuthError("Booking Manager can only view disttribution staffs.");
   }
 
-  const allusers = await GetAllUsersDb(filter);
+  const data = await GetAllUsersDb(filter);
+   const users =  data?.users;
+  const total =  data?.total;
 
   return {
-    users: allusers.map((user) => ({
+    pagination: {
+      page: filter.page,
+      limit: filter.limit,
+      total: total,
+      totalPages: Math.ceil(Number(total) / Number(filter.limit)),
+    },
+    users: users && users.map((user) => ({
       user_id: user.user_id,
       email: user.email,
       blacklist: user.blacklisted,

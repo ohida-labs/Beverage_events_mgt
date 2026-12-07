@@ -1,6 +1,7 @@
 import { Suspense, useState } from "react";
 import { Await, data, Link } from "react-router";
 import type { Route } from "./+types/landingpage";
+import HomePublicNavbar from "../components/HomePublicNav";
 
 //Load all beverages HERE!
 async function loadBeverages() {
@@ -122,7 +123,8 @@ function DrinksSkeleton() {
 
 
 //Drink Hero
-function Pint() {
+//Old
+/*function Pint() {
   return (
     <svg
       className="pint"
@@ -144,6 +146,68 @@ function Pint() {
         strokeOpacity=".18"
         strokeWidth="6"
         strokeLinecap="round"
+      />
+    </svg>
+  );
+}*/
+
+//nEW Animation
+function Pint() {
+  return (
+    <svg
+      className="pint animate-pint-enter"
+      viewBox="0 0 160 260"
+      role="img"
+      aria-label="A pint of stout with a creamy head"
+    >
+      <defs>
+        <clipPath id="glassClip">
+          <path d="M22 20h116l-14 214a14 14 0 0 1-14 13H50a14 14 0 0 1-14-13L22 20z" />
+        </clipPath>
+      </defs>
+
+      <g clipPath="url(#glassClip)">
+        <rect
+          className="animate-stout-rise"
+          x="22"
+          y="64"
+          width="116"
+          height="200"
+          fill="#1b1612"
+          style={{ transformOrigin: "bottom" }}
+        />
+
+        <rect
+          className="animate-foam-settle"
+          x="22"
+          y="20"
+          width="116"
+          height="44"
+          fill="#f3ead6"
+        />
+      </g>
+
+      <path
+        d="M22 20h116l-14 214a14 14 0 0 1-14 13H50a14 14 0 0 1-14-13L22 20z"
+        fill="none"
+        stroke="#c9a24a"
+        strokeWidth="2"
+      />
+
+      <path
+        d="M22 20h116l-2 30H24l-2-30z"
+        fill="none"
+        stroke="#c9a24a"
+        strokeWidth="1.5"
+      />
+
+      <path
+        d="M40 90l4 120"
+        stroke="#c9a24a"
+        strokeOpacity=".18"
+        strokeWidth="6"
+        strokeLinecap="round"
+        className="animate-glass-shine"
       />
     </svg>
   );
@@ -213,51 +277,8 @@ export default function LandingPage({ loaderData }: Route.ComponentProps) {
 
   return (
     <div className="bg-bg_black text-cream line-clamp-1.5">
-      <header
-        className="flex sticky
-      top-0 z-20 bg-inherit items-center justify-between
-      py-5 px-[5vw] gap-6
-      --px-[clamp(20px, 5vw, 64px)] 
-      border-[1px_solid_var(--stout-2)]
-      "
-      >
-        <Link to="/" className="flex items-center gap-x-2.5">
-          <img src="/favicon.ico" width={32} height={32} alt="Logo" />
-          <h1>Guinness</h1>
-        </Link>
-
-        <nav
-          className="flex items-center gap-6
-  "
-        >
-          <button className="btn md:hidden btn-outline">Menu</button>
-          <div className="peer md:flex gap-x-6 hidden">
-            <a href="/signup" className="btn btn-gold">
-              Register
-            </a>
-            <a className="btn btn-outline" href="/login">
-              Sign in
-            </a>
-          </div>
-        </nav>
-
-{/*Mobile dropdown */}
-        <div className="hidden --md:hidden --flex absolute left-0 height-[20vh] pl-12 -bottom-28 bg-inherit py-6 drop-shadow-lg  z-10 w-full  flex-col gap-y-4">
-          <a
-            href="/signup"
-            className="border-b-2 w-fit border-b-primary pb-1 cursor-pointer"
-          >
-            Register Now
-          </a>
-          <a
-            href="/login"
-            className="border-b-2 w-fit border-b-primary pb-1 cursor-pointer"
-          >
-            Sign in
-          </a>
-        </div>
-      </header>
-
+      
+  <HomePublicNavbar/>
       <main className="relative mt-0">
         {/* Section 1: Hero */}
         <section className="hero">

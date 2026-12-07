@@ -23,6 +23,8 @@ type LoaderData = {
   users: User[];
   page: number;
   limit: number;
+  total: number;
+  totalPages: number;
   error?: string;
 };
 
@@ -77,10 +79,17 @@ export async function loader({ request }: Route.LoaderArgs) {
 
   const result = await response.json();
 
+  if(!result.status) {
+    //Throw some Error
+  }
+
   return {
-    users: result.data.users as User[],
-    page,
-    limit,
+    users: result.data as User[],
+     page: result.pagination.page as number,
+    limit: result.pagination.limit as number,
+   total: result.pagination.total as number,
+    totalPages: result.pagination.totalPages as number,
+ 
   };
 }
 
@@ -166,7 +175,7 @@ export async function action({ request }: Route.ActionArgs) {
 }
 
 export default function AdminUsers() {
-  const { users, page, limit } = useLoaderData<typeof loader>() as LoaderData;
+  const { users, page, limit , total, totalPages} = useLoaderData<typeof loader>() as LoaderData;
   const fetcher = useFetcher<typeof action>();
   const [searchParams] = useSearchParams();
 
@@ -186,8 +195,9 @@ export default function AdminUsers() {
         <div className="border-b px-5 py-4">
           <h2 className="font-medium">All users</h2>
           <p className="mt-1 text-sm text-gray-500">
-            {users.length} users on this page
+            {total} users in total
           </p>
+        
         </div>
 
         {users.length === 0 ? (
@@ -296,21 +306,22 @@ export default function AdminUsers() {
         )}
 
         <div className="flex items-center justify-between border-t border-gray-200 px-5 py-4">
-          <span className="text-sm text-gray-500">Page {page + 1}</span>
+          <span className="text-sm text-gray-500">    Page {page + 1} of {Math.max(totalPages, 1)}
+     </span>
 
           <div className="flex gap-2">
             {page > 0 && (
               <Link
-                to={`?limit=${limit}&=page=${page - 1}&search=${encodeURIComponent(search)}`}
+                to={`?limit=${limit}&=page=${page - 1}&search=${encodeURIComponent(search)}&role=${role}`}
                 className="rounded-lg border border-gray-200 px-3 py-2 text-sm hover:bg-gray-50"
               >
                 Previous
               </Link>
             )}
 
-            {users.length === limit && (
-              <Link
-                to={`?limit=${limit}&page=${page + 1}&search=${encodeURIComponent(search)}`}
+            {page + 1 < totalPages && (
+            <Link
+                to={`?limit=${limit}&page=${page + 1}&search=${encodeURIComponent(search)}&role=${role}`}
                 className="rounded-lg border border-gray-200 px-3 py-2 text-sm hover:bg-gray-50"
               >
                 Next

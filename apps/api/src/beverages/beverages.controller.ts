@@ -37,7 +37,7 @@ export const GetAllBeveragesController = asyncHandler(
 
 export const GetAllBeveragesController = asyncHandler(
   async (req: Request, res: Response) => {
-    const userId = req.userId;
+    const userId = req.userId as string;
     const rawPage = Number(req.query.page ?? 0);
     const rawLimit = Number(req.query.limit ?? 20);
 

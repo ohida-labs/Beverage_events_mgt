@@ -150,7 +150,6 @@ export const DeleteUserFromDb = async (identifier: string) => {
 };
 
 //Admins: Gets all user;
-
 export const GetAllUsersDb = async (filter: IFilterUser) => {
   try {
     const { page, limit, search, role, sortBy, sortOrder } = filter;
@@ -181,17 +180,37 @@ ORDER BY created_at DESC
 LIMIT $3
 OFFSET $4;
       `;
+       
+    const countQuery = `
+      SELECT COUNT(*)::int AS total
+      FROM users
+   WHERE (
+        $1 = ''
+        OR email ILIKE '%' || $1 || '%'
+        OR first_name ILIKE '%' || $1 || '%'
+    )
+    AND (
+    $2::TEXT = ''
+    OR role = $2::user_role
+)
+   `;
 
-    const res = await pool.query(query, [
+    const [res, countResult] = await Promise.all([
+      pool.query(query, [
       search,
       role ?? "",
-      //sortBy ?? "created_at",
-      // sortOrder ?? "DESC",
       limit || 20,
       offset,
+      //sortBy ?? "created_at",
+      // sortOrder ?? "DESC",
+    ]),
+      pool.query(countQuery, [search || "", role || ""]),
     ]);
 
-    return res.rows as IUser[];
+   return { users: res.rows as IUser[], 
+
+      total: countResult.rows[0].total as number,
+    }
   } catch (e) {
     handlePgError(e);
   }

@@ -98,7 +98,7 @@ export const GetDashboardStatController = asyncHandler(
 
 export const getUserController = asyncHandler(
   async (req: Request, res: Response) => {
-    const userId = req.userId;
+    const userId = req.userId as string;
     const targetUserId = req.query.user_id as string | undefined;
 
     const currentUser = await GetUserDetails(userId);
@@ -188,7 +188,7 @@ export const getUserController = asyncHandler(
 export const UpdateUserController = asyncHandler(
   async (req: Request, res: Response) => {
     const updates: IUpdateUser = req.body;
-    const userId = req.userId;
+    const userId = req.userId as string;
     const targetUserId = req.query.user_id as string | undefined;
 
     if (!updates || Object.keys(updates).length === 0) {
@@ -234,7 +234,7 @@ export const UpdateUserController = asyncHandler(
 //Delete account?
 export const DeleteAccountController = asyncHandler(
   async (req: Request, res: Response) => {
-    const userId = req.userId;
+    const userId = req.userId as string;
 
     const response = await DeleteUserDetails(userId);
 
@@ -245,11 +245,11 @@ export const DeleteAccountController = asyncHandler(
 //Admin controls
 export const GetUsersController = asyncHandler(
   async (req: Request, res: Response) => {
-    const userId = req.userId;
+    const userId = req.userId as string;
     const { page, limit, search, sortBy, sortOrder, role } = req.query;
     const filter = {
-      page: +page,
-      limit: +limit,
+      page: Number(page),
+      limit: Number(limit),
       search,
       sortBy,
       sortOrder,
@@ -257,15 +257,18 @@ export const GetUsersController = asyncHandler(
     } as IFilterUser;
 
     //Validate filter: TODO
-
     const response = await GetAllUsers(userId, filter);
-    res.json({ status: true, data: response });
+    res.json({ 
+       status: true,
+       data: response.users,
+       pagination: response.pagination,
+    });
   },
 );
 
 export const CreateUserController = asyncHandler(
   async (req: Request, res: Response) => {
-    const userId = req.userId;
+    const userId = req.userId as string;
     const credentials = req.body as {
       email: string;
       password: string;
