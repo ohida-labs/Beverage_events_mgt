@@ -1,3 +1,30 @@
-node_modules
-.vscode
-apps/api/.env.local
+# Environment variables
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+!**/.env.example
+
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+build/
+.next/
+out/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Coverage
+coverage/
+
+# Cache
+.cache/
+
+# OS files
+.DS_Store
+Thumbs.db

@@ -75,6 +75,12 @@ export const PasswordResetController = asyncHandler(
 );
 */
 
+
+/*Todo
+actuall send a full reset link so when user click they get redirected to just enter there pass word
+alone. Remove THE middleware for forgetten password process. Use token hash instead of OTP;
+ add vercel and render ip addresses to brevo
+*/
 export const PasswordResetController = asyncHandler(
   async (req: Request, res: Response) => {
     const credentials = req.body as {

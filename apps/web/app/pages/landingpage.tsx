@@ -1,11 +1,15 @@
-import { useState } from "react";
-import { data, Link } from "react-router";
+import { Suspense, useState } from "react";
+import { Await, data, Link } from "react-router";
 import type { Route } from "./+types/landingpage";
 
 //Load all beverages HERE!
-export async function loader() {
+async function loadBeverages() {
+  //let response = new Promise((res) =>
+  //setTimeout(() => res("non-critical"), 10 * 1000),
+  //);
+  // return  response 
   const response = await fetch(`${import.meta.env.VITE_BACKEND_URL}/beverages`);
-  const result = await response.json();
+const result = await response.json();
   if (!response.ok || !result.status) {
     throw data(
       {
@@ -15,16 +19,20 @@ export async function loader() {
     );
   }
 
-  return {
-    beverages:
-      (result.data as {
-        drink_id: string;
-        name: string;
-        image_url?: string;
-        price_minor_units: number;
-        is_available: boolean;
-      }[]) ?? [],
-  };
+     return (result.data ?? []) as {
+    drink_id: string;
+    name: string;
+    image_url?: string;
+    price_minor_units: number;
+    is_available: boolean;
+  }[];
+
+}
+
+export async function loader() {
+ return { 
+  beverages: loadBeverages()
+ }
 }
 
 const DRINKS = [
@@ -91,6 +99,29 @@ const DRINKS = [
 
 const naira = (n: number) => "₦" + n.toLocaleString("en-NG");
 
+//Drinks Skeleton
+function DrinksSkeleton() {
+  return (
+    <ul className="grid">
+      {Array.from({ length: 6 }).map((_, i) => (
+        <li
+          key={i}
+          className="bg-stout border border-stout-2 rounded-[10px] overflow-hidden"
+        >
+          <div className="aspect-retro bg-stout-2 animate-pulse" />
+
+          <div className="p-4 space-y-3">
+            <div className="h-5 w-3/4 bg-stout-2 rounded animate-pulse" />
+            <div className="h-5 w-1/3 bg-stout-2 rounded animate-pulse" />
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+
+//Drink Hero
 function Pint() {
   return (
     <svg
@@ -117,6 +148,25 @@ function Pint() {
     </svg>
   );
 }
+
+function DrinksError({ retry }: { retry: () => void }) {
+  return (
+    <div className="py-12 text-center">
+      <p className="text-cream mb-4">
+        Unable to load beverages.
+      </p>
+
+      <button
+        type="button"
+        onClick={retry}
+        className="btn btn-gold"
+      >
+        Try again
+      </button>
+    </div>
+  );
+}
+
 
 function DrinkCard({ drink }) {
   return (
@@ -155,17 +205,10 @@ function DrinkCard({ drink }) {
 export default function LandingPage({ loaderData }: Route.ComponentProps) {
   const categories = ["All", ...new Set(DRINKS.map((d) => d.category))];
   const [active, setActive] = useState("All");
-  const drinks = loaderData.beverages;
+  const [drinks, setdrinks] = useState(loaderData.beverages);
 
-  {
-    /* h1, h2, h3: 600; */
-  }
-  {
-    /* 
-  .landing a {
-    color: inherit;
-    text-decoration: none;
-  } */
+  function retry(){
+    setdrinks(loadBeverages())
   }
 
   return (
@@ -175,7 +218,7 @@ export default function LandingPage({ loaderData }: Route.ComponentProps) {
       top-0 z-20 bg-inherit items-center justify-between
       py-5 px-[5vw] gap-6
       --px-[clamp(20px, 5vw, 64px)] 
-      --border-[1px, solid, var(--stout-2)]
+      border-[1px_solid_var(--stout-2)]
       "
       >
         <Link to="/" className="flex items-center gap-x-2.5">
@@ -244,6 +287,7 @@ export default function LandingPage({ loaderData }: Route.ComponentProps) {
         <section className="relative drinks" id="drinks">
           <div className="drinks-head">
             <h2>Available drinks</h2>
+            
             <div className="chips" role="group" aria-label="Filter by category">
               {categories.map((c) => (
                 <button
@@ -257,13 +301,29 @@ export default function LandingPage({ loaderData }: Route.ComponentProps) {
                 </button>
               ))}
             </div>
+        
+        
           </div>
 
-          <ul className="grid">
-            {drinks.map((d) => (
-              <DrinkCard key={d.drink_id} drink={d} />
-            ))}
-          </ul>
+  <Suspense fallback={<DrinksSkeleton />}>
+            <Await
+            resolve={drinks}
+                 errorElement={<DrinksError retry={retry} />}
+            >
+              {drinks => (
+                <ul className="grid">
+                  {drinks.map((drink) => (
+                    <DrinkCard
+                      key={drink.drink_id}
+                      drink={drink}
+                    />
+                  ))}
+                </ul>
+              )}
+            </Await>
+          </Suspense>
+        
+          
         </section>
       </main>
 
