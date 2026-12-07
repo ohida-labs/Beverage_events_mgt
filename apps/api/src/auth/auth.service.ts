@@ -7,7 +7,7 @@ import bc from "bcrypt";
 import jwt from "jsonwebtoken";
 import { getResetToken, upsertToken } from "./repository/resetToken.js";
 import AuthError from "../utils/exceptions/AuthError.js";
-import { SendPassWordResetCode } from "@/utils/brevo/sendPasswordResetCode.js";
+import { SendPassWordResetCode } from "../utils/brevo/sendPasswordResetCode.js";
 
 //LOGIN WITH PASSWORD
 interface IAuth {
