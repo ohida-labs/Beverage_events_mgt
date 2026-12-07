@@ -44,6 +44,10 @@ export async function SendPassWordResetCode(arg: {
     }
 
   } catch (e) {
-    throw new Error(e.message);
+  if (e instanceof Error) {
+    throw e;
   }
+
+  throw new Error("Could not send reset code");
+}
 }

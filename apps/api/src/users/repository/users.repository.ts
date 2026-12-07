@@ -154,7 +154,7 @@ export const GetAllUsersDb = async (filter: IFilterUser) => {
   try {
     const { page, limit, search, role, sortBy, sortOrder } = filter;
 
-    const offset = page * limit;
+    const offset = Number(page) * Number(limit);
 
     const query = `
     SELECT

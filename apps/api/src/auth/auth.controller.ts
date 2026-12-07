@@ -209,23 +209,32 @@ export const UserIsAuthorizedCheck = asyncHandler(
           user_id: decoded.user_id,
         },
       });
-    } catch (e) {
-      console.log(e.message);
-      if (e.code === "ERR_JWT_EXPIRED" || e.message === "jwt expired") {
-        throw new AuthError("Session timed-out", 401);
-      }
+} catch (e: unknown) {
+  const message = e instanceof Error ? e.message : "";
+  const code =
+    typeof e === "object" && e !== null && "code" in e
+      ? e.code
+      : undefined;
 
-      if (e.message === "fetch failed") {
-        throw new AuthError("Network failed! ", 500);
-      }
+  console.log(message);
 
-      if (e.code === "ERR_JWKS_TIMEOUT") {
-        throw new AuthError("Network failed! ", 500);
-      }
-      if (e.code === "ERR_JWS_INVALID") {
-        throw new AuthError("Invalid token received! ", 400);
-      }
-      throw new AuthError("Could not Authenticate", 500);
+  if (code === "ERR_JWT_EXPIRED" || message === "jwt expired") {
+    throw new AuthError("Session timed-out", 401);
+  }
+
+  if (message === "fetch failed") {
+    throw new AuthError("Network failed! ", 500);
+  }
+
+  if (code === "ERR_JWKS_TIMEOUT") {
+    throw new AuthError("Network failed! ", 500);
+  }
+
+  if (code === "ERR_JWS_INVALID") {
+    throw new AuthError("Invalid token received! ", 400);
+  }
+
+  throw new AuthError("Could not Authenticate", 500);
+
     }
-  },
-);
+});

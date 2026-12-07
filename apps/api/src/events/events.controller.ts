@@ -31,7 +31,10 @@ export const getEventController = asyncHandler(
 
     //User_id
     const { user_id } = req.query as { user_id: string };
-
+     if(!userId){
+      throw new ValidationError({}, 'Login to get continue to view this Event!')
+     }
+    
     const userData = await GetUserDetails(userId);
 
     //For user;
@@ -71,6 +74,9 @@ export const getAllEventsController = asyncHandler(
   async (req: Request, res: Response, next: NextFunction) => {
     //Actual user request
     const userId = req.userId;
+     if(!userId){
+      throw new ValidationError({}, 'Login to get all Events!')
+     }
     const filter: IFilterEvents = req.query;
     const userData = await GetUserDetails(userId);
 
@@ -224,6 +230,10 @@ export const CreateEventController = asyncHandler(
       throw new ValidationError({}, "There is nothing to create!");
     }
 
+     if(!userId){
+      throw new ValidationError({}, 'Login to get create an Event!')
+     }
+    
     //Original user
     const userData = await GetUserDetails(userId);
 

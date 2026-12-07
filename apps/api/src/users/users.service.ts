@@ -191,7 +191,7 @@ export const GetUserStat = async (id: string, filter: IFilterUser) => {
   const allusers = await GetAllUsersDb(filter);
 
   return {
-    users: allusers.map((user) => ({
+    users: allusers.users.map((user) => ({
       user_id: user.user_id,
       email: user.email,
       blacklist: user.blacklisted,

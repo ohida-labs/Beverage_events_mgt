@@ -8,6 +8,7 @@ import jwt from "jsonwebtoken";
 import { getResetToken, upsertToken } from "./repository/resetToken.js";
 import AuthError from "../utils/exceptions/AuthError.js";
 import { SendPassWordResetCode } from "@/utils/brevo/sendPasswordResetCode.js";
+
 //LOGIN WITH PASSWORD
 interface IAuth {
   email: string;
@@ -32,6 +33,7 @@ interface ISignup extends IAuth {
   last_name?: string;
 }
 
+const secret = process.env.JWT_SECRET as string;
 export const LoginWithEmailAndPassword = async (arg: IAuth) => {
   try {
     //check up email on db
@@ -60,7 +62,7 @@ export const LoginWithEmailAndPassword = async (arg: IAuth) => {
         user_id: user.user_id,
         role: user.role,
       },
-      process.env.JWT_SECRET,
+      secret,
       {
         expiresIn: "1d",
       },
@@ -103,7 +105,7 @@ export const SignupWithEmailAndPassword = async (arg: ISignup) => {
       user_id: newuser.user_id,
       role: newuser.role,
     },
-    process.env.JWT_SECRET,
+    secret,
     {
       expiresIn: "1d",
     },
@@ -120,8 +122,11 @@ export const PasswordResetService = async (arg: IResetPassword) => {
       ? await GetUser(arg.userId!, "user_id")
       : await GetUser(arg.email!, "email");
 
+    if(!user){
+      throw new AuthError("Invalid Request!", 404);
+    }
   //1.Email is valid!
-  if (arg.source === "forgot_password" && !user && !user?.email) {
+  if (arg.source === "forgot_password" && !user?.email) {
     throw new AuthError("This email is not valid");
   }
 
@@ -141,11 +146,17 @@ export const PasswordResetService = async (arg: IResetPassword) => {
     }
   }
 
+  
   if (arg.source === "forgot_password") {
     //Validate if forget password token;
+    if (typeof(arg.email) !== 'string') return;
+
     const resetToken = await getResetToken(arg.email);
 
-    console.log(resetToken)
+    if(!resetToken){
+      throw new AuthError("Invalid Token !");
+
+    }
     if (resetToken.isUsed) {
       throw new AuthError("Token has already been used!");
     }
@@ -154,6 +165,7 @@ export const PasswordResetService = async (arg: IResetPassword) => {
     if (!resetToken.expires_at || resetToken.expires_at <= new Date()) {
       throw new AuthError("Token has expired!");
     }
+   
     //Validate validity
     if (!resetToken.token || resetToken.token !== arg.reset_token) {
       throw new AuthError("Token is invalid!");
@@ -163,13 +175,13 @@ export const PasswordResetService = async (arg: IResetPassword) => {
     await upsertToken({
       email: arg.email,
       is_used: true,
-      expires_at: null,
-      token: null,
+     // expires_at: null,
+     // token: null,
     });
   }
 
   //if matched: change and create new password;
-  const changepassword = await bc.hash(arg.new_password, 10);
+  const changepassword = await bc.hash(arg.new_password as string, 10);
 
   //Upload to db;
   const updateuser = await UpdateUser(user.user_id, {
@@ -197,7 +209,7 @@ export const ForgotPasswordService = async (arg: IForgotPassword) => {
   //Email user
  const sendEmail = await SendPassWordResetCode({ email: arg.email, code: generateToken() })
   
-  //Then Update
+ //Then Update
  await upsertToken({
     email: arg.email,
     is_used: false,
@@ -205,5 +217,5 @@ export const ForgotPasswordService = async (arg: IForgotPassword) => {
     token: generateToken(),
   });
 
-  return { message: sendEmail.message   };
+  return { message: sendEmail?.message };
 };

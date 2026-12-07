@@ -362,8 +362,8 @@ export const GetEventWithUser = async (user_id: string, event_id: string) => {
 };
 
 ////IFiltereventsUser
-export const GetAllEventsWithUser = async (arg: { filter: IFilterEvents }) => {
-  console.log(arg.filter);
+export const GetAllEventsWithUser = async (filter?: IFilterEvents) => {
+  
   try {
     const query = `
   SELECT
@@ -383,12 +383,12 @@ export const GetAllEventsWithUser = async (arg: { filter: IFilterEvents }) => {
   LIMIT $3
 `;
 
-    const searchTerm = arg.filter.search;
+    const searchTerm = filter?.search;
 
     const res = await pool.query(query, [
       searchTerm || "",
-      arg.filter.page || 0,
-      arg.filter.limit || 50,
+      filter?.page || 0,
+      filter?.limit || 50,
     ]);
 
     if (res.rows.length === 0) {

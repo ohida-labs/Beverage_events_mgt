@@ -34,9 +34,9 @@ export const GetUserEventDetailService = async (arg: {
 
 export const GetAllUserEventsService = async (arg: {
   userId: string;
-  filter?: IFilterEvents | null;
+  filter?: IFilterEvents;
 }) => {
-  const events = await GetAllEvents(arg.userId, arg.filter);
+  const events = await GetAllEvents(arg.userId, arg?.filter);
   return events;
 };
 
@@ -68,7 +68,7 @@ export const UpdateEventDetailsService = async (arg: {
 }) => {
   if (arg.permissions && arg.permissions.length > 0) {
     Object.keys(arg.data).forEach((update) => {
-      if (!arg.permissions.includes(update)) {
+      if (arg.permissions && arg.permissions.includes(update)) {
         throw new EventError(
           "Permission denied: You are not allowed to update this event data!",
         );
@@ -112,19 +112,19 @@ export const GetEventDetailService = async (arg: {
 
 //for non-consumer: admin and booking manager
 export const GetAllEventsService = async (arg: {
-  filter?: IFilterEvents | null;
+  filter?: IFilterEvents;
 }) => {
-  const events = await GetAllEventsWithUser({ filter: arg.filter });
+  const events = await GetAllEventsWithUser(arg?.filter);
   return events;
 };
 
 export const GetAllDistributionEventsService = async (arg: {
   userId: string;
-  filter?: IFilterEvents | null;
+  filter?: IFilterEvents;
 }) => {
   const events = await GetAllAssignedEvents({
     userId: arg.userId,
-    filter: arg.filter,
+    filter: arg?.filter,
   });
 
   return events;

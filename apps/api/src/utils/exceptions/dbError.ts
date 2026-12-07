@@ -22,7 +22,8 @@ class DatabaseError extends BaseError {
   }
 }
 
-export function handlePgError(err: PgError) {
+
+/*export function handlePgError(err: PgError) {
   console.log(err);
   switch (err.code) {
     //Bad Input
@@ -72,5 +73,56 @@ export function handlePgError(err: PgError) {
       throw new DatabaseError("Internal server error");
   }
 }
+*/
+export function handlePgError(err: unknown): never {
+ 
+  const pgError = err as PgError;
 
+  switch (pgError.code) {
+    case "22P02":
+    case "22007":
+    case "22001":
+    case "42601":
+      throw new DatabaseError("Invalid input", {
+        details: pgError.message,
+      });
+
+    case "23505":
+      throw new DatabaseError("Duplicate resource", {
+        details: pgError.message || pgError.constraint,
+      });
+
+    case "23503":
+      throw new DatabaseError("Invalid reference", {
+        details: pgError.message,
+      });
+
+    case "23502":
+      throw new DatabaseError("Missing required field", {
+        details: pgError.column,
+      });
+
+    case "23514":
+      throw new DatabaseError("Constraint failed", {
+        details: pgError.constraint,
+      });
+
+    case "42703":
+    case "42P01":
+    case "42883":
+      throw new DatabaseError("Database query error");
+
+    case "40001":
+    case "40P01":
+      throw new DatabaseError("Conflict, please retry");
+
+    case "08006":
+    case "53300":
+      throw new DatabaseError("Database unavailable");
+
+    default:
+      throw new DatabaseError("Internal server error");
+  }
+}
 export default DatabaseError;
+

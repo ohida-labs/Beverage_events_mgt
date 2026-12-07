@@ -16,7 +16,7 @@ AuthRouter.route("/signup").post(SignupController);
 AuthRouter.route("/login").post(LoginController);
 
 AuthRouter.route("/password_reset").post(
-  //AuthorizationClientRequest,
+  // AuthorizationClientRequest,
   PasswordResetController,
 );
 

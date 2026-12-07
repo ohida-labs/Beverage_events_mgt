@@ -27,24 +27,35 @@ export async function AuthorizationClientRequest(
       throw new AuthError("This account is inactive or no longer available.");
     }
     next();
-  } catch (e) {
-    console.log(e);
-    if (e.code === "ERR_JWT_EXPIRED") {
-      throw new AuthError("Session timed-out", 401);
-    }
+  
+} catch (e: unknown) {
+  const message = e instanceof Error ? e.message : "";
+  const code =
+    typeof e === "object" && e !== null && "code" in e
+      ? e.code
+      : undefined;
 
-    if (e.message === "fetch failed") {
-      throw new AuthError("Network failed! ", 500);
-    }
+  console.log(message);
 
-    if (e.code === "ERR_JWKS_TIMEOUT") {
-      throw new AuthError("Network failed! ", 500);
-    }
-    if (e.code === "ERR_JWS_INVALID") {
-      throw new AuthError("Invalid token received! ", 400);
-    }
-    next();
+  if (code === "ERR_JWT_EXPIRED" || message === "jwt expired") {
+    throw new AuthError("Session timed-out", 401);
   }
+
+  if (message === "fetch failed") {
+    throw new AuthError("Network failed! ", 500);
+  }
+
+  if (code === "ERR_JWKS_TIMEOUT") {
+    throw new AuthError("Network failed! ", 500);
+  }
+
+  if (code === "ERR_JWS_INVALID") {
+    throw new AuthError("Invalid token received! ", 400);
+  }
+
+  throw new AuthError("Could not Authenticate", 500);
+
+    }
 }
 
 //Discord decoding request; Checking if it real
